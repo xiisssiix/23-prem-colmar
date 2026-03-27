@@ -235,6 +235,51 @@
             line-height: 1.4;
         }
 
+@media (max-width: 768px) 
+{
+    header {
+        height: auto;
+        flex-direction: column;
+        padding: 16px;
+        gap: 12px;
+    }
+    nav ul {
+        gap: 10px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .hero, 
+    .info-section, 
+    .thesis-container {
+        flex-direction: column;
+    }
+
+    .hero-left, .hero-right,
+    .info-main, .info-side,
+    .thesis-left, .thesis-right {
+        flex: 0 0 100% ;
+        width: 100% ;
+        border-left: none;
+        padding: 32px 16px;
+    }
+
+    .grid-container {
+        grid-template-columns: 1fr;
+        padding: 0;
+    }
+    .courses-section {
+        padding: 16px 16px;
+    }
+
+    footer {
+        height: auto;
+        flex-direction: column;
+        gap: 16px;
+        padding: 24px;
+        text-align: center;
+    }
+}
     </style>
 </head>
 <body>
