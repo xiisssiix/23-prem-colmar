@@ -3,122 +3,245 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Colmar Academy - Full Layout</title>
+    <title>Colmar Academy - Complete Layout</title>
     <style>
-
+    
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: Arial, sans-serif;
         }
 
-        body {
+        .thesis-section {
+            padding: 32px 24px;
             background-color: #ffffff;
         }
 
+        .thesis-title {
+            text-align: center;
+            font-size: 32px;
+            margin-bottom: 32px;
+            font-weight: bold;
+        }
+
+        .thesis-container {
+            display: flex;
+            gap: 24px;
+        }
+
+        .thesis-left {
+            flex: 0 0 60%; 
+        }
+
+        .video-box {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            background-color: #d8d8d8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        .thesis-left h3 {
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+
+        .thesis-left p {
+            font-size: 14px;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        .thesis-right {
+            flex: 0 0 40%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .thesis-item {
+            display: flex;
+            padding: 16px;
+            gap: 16px;
+            align-items: flex-start;
+        }
+
+        .thesis-item.active {
+            background-color: #efefef;
+        }
+
+        .item-img {
+            flex: 0 0 35%;
+            aspect-ratio: 1 / 1;
+            background-color: #ccc;
+        }
+
+        .item-text {
+            flex: 0 0 65%;
+        }
+
+        .item-text h4 { font-size: 16px; margin-bottom: 4px; }
+        .item-text p { font-size: 12px; color: #666; }
+
+        footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 64px;
+            padding: 0 24px;
+            border-top: 1px solid #ddd;
+            font-size: 12px;
+            color: #666;
+            margin-top: 32px;
+        }
+
+        .footer-right span {
+            margin-left: 16px;
+        }
 
         header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            height: 64px;          
-            padding: 0 24px;      
+            height: 64px;
+            padding: 0 24px;
             background-color: #fff;
-            border-bottom: 1px solid #eee; 
+            border-bottom: 1px solid #ddd;
         }
+        .logo { display: flex; align-items: center; font-size: 18px; }
+        .logo b { text-transform: uppercase; }
+        nav ul { display: flex; list-style: none; gap: 16px; }
+        nav ul li a { text-decoration: none; color: #333; font-size: 14px; }
 
-        .logo {
+        .hero {
             display: flex;
-            align-items: center;
-            font-size: 18px;
-            letter-spacing: 1px;
+            background-color: #d8d8d8;
         }
+        .hero-left { flex: 6; padding: 32px 24px; }
+        .blue-box { width: 100%; height: 300px; background-color: #007bff; }
+        .hero-right { flex: 4; padding: 32px 24px; display: flex; flex-direction: column; justify-content: center; gap: 24px; }
+        .btn-start { background: #333; color: #fff; text-align: center; padding: 8px; text-decoration: none; font-weight: bold; width: 50%; }
 
-        .logo img {
-            height: 32px;       
-            margin-right: 10px;
-        }
-
-        .logo span { color: #555; }
-        .logo b { color: #000; text-transform: uppercase; }
-
-        nav ul {
+        .info-section {
             display: flex;
-            list-style: none;
-            gap: 16px;            
+            background-color: #fff;
         }
 
-        nav ul li a {
-            text-decoration: none;
-            color: #4a4a4a;
-            font-size: 14px;
-        }
 
-        main {
-            display: flex;
-            background-color: #d8d8d8; 
-            min-height: 400px;
+        .info-main {
+            flex: 6;
+            padding: 32px 24px;
         }
-
-        .hero-image-container {
-            flex: 6;              
-            padding: 32px 24px;    
-        }
-
-        .blue-placeholder {
+        .info-main img {
             width: 100%;
-            height: 100%;
-            min-height: 300px;
-            background-color: #007bff;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            color: white;
-            font-weight: bold;
+            height: auto;
+            margin-bottom: 32px;
+            background-color: #eee;
         }
-
-        .hero-content {
-            flex: 4;
-            padding: 32px 24px;    
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-        }
-
-        .hero-content h1 {
-            font-size: 42px;
-            line-height: 1.2;
+        .info-main h2 {
+            font-size: 28px;
             margin-bottom: 24px;
         }
+        .info-main p {
+            line-height: 1.6;
+            margin-bottom: 32px;
+            color: #555;
+        }
 
-        .hero-content p {
-            font-size: 18px;
+        .info-side {
+            flex: 4;
+            display: flex;
+            flex-direction: column;
+            border-left: 1px solid #ddd;
+        }
+
+        .side-item {
+            display: flex;
+            padding: 16px;
+            gap: 16px;
+            align-items: flex-start;
+        }
+        
+        .side-item.gray { background-color: #efefef; }
+
+        .side-img {
+            flex: 35%;
+            aspect-ratio: 1/1;
+            background-color: #ccc;
+        }
+
+        .side-text {
+            flex: 65%;
+        }
+        .side-text h3 { font-size: 18px; margin-bottom: 8px; }
+        .side-text p { font-size: 14px; margin-bottom: 8px; color: #666; }
+        .side-text a { font-size: 14px; color: #007bff; text-decoration: none; }
+
+        .courses-section {
+            background-color: #efefef;
+            padding: 32px 72px;
+            text-align: center;
+        }
+
+        .courses-section h2 {
+            font-size: 32px;
             margin-bottom: 32px;
             color: #333;
         }
 
-        .btn-start {
-            display: inline-block;
-            background-color: #4a4a4a;
-            color: white;
-            padding: 8px 0;
-            text-align: center;
-            text-decoration: none;
-            width: 50%;
-            font-weight: bold;
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            column-gap: 32px;
+            row-gap: 32px;
         }
 
-        .btn-start:hover {
-            background-color: #333;
+        .course-card {
+            background-color: #fff;
+            text-align: left;
+            display: flex;
+            flex-direction: column;
         }
+
+        .course-card img {
+            width: 100%;
+            height: auto;
+            aspect-ratio: 16 / 10;
+            background-color: #ccc;
+        }
+
+        .card-content {
+            padding: 16px;
+        }
+
+        .card-content h3 {
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+
+        .card-content span {
+            display: block;
+            font-size: 12px;
+            font-weight: bold;
+            color: #888;
+            margin-bottom: 8px;
+        }
+
+        .card-content p {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.4;
+        }
+
     </style>
 </head>
 <body>
-    <h1>23-prem-colmar</h1>    
+    <h1>23-prem-colmar</h1> 
     <header>
         <div class="logo">
-            <img src="logo.png" alt="Colmar Logo"> <span>COLMAR</span><b>ACADEMY</b>
+            <span>COLMAR</span><b>ACADEMY</b>
         </div>
         <nav>
             <ul>
@@ -130,20 +253,148 @@
         </nav>
     </header>
 
-    <main>
-        <section class="hero-image-container">
-            <div class="blue-placeholder">
-                <img src="banner.jpg" alt="Hero Image" style="display:none; width:100%;">
-                [ Image Placeholder (Blue) ]
-            </div>
+    <main class="hero">
+        <section class="hero-left">
+            <div class="blue-box"></div>
         </section>
-
-        <section class="hero-content">
-            <h1>Learn something <br> new everyday</h1>
-            <p>Lorem ipsum dolor sit amet, <br> consectetur adipiscing elit.</p>
+        <section class="hero-right">
+            <h1>Learn something new everyday</h1>
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
             <a href="#" class="btn-start">Start here</a>
         </section>
     </main>
 
+    <section class="info-section">
+        <article class="info-main">
+            <div class="main-img-placeholder" style="width:100%; height:350px; background:#ccc; margin-bottom:32px;">
+                </div>
+            <h2>It doesn't hurt to keep practicing</h2>
+            <p>"Curabitur vitae libero in ipsum porttitor consequat. Aliquam et commodo lectus, nec consequat neque. Sed non accumsan urna. Phasellus sed consequat ex."</p>
+            <small>Emanuel, Sr Strategist at Hiring.com</small>
+        </article>
+
+        <aside class="info-side">
+            <div class="side-item">
+                <div class="side-img"></div>
+                <div class="side-text">
+                    <h3>Orientation date</h3>
+                    <p>Tue 10/11 & Wed 10/12: 8am-3pm</p>
+                    <a href="#">Read more</a>
+                </div>
+            </div>
+            <div class="side-item">
+                <div class="side-img"></div>
+                <div class="side-text">
+                    <h3>Our campus</h3>
+                    <p>Find which campus is close by you</p>
+                    <a href="#">Read more</a>
+                </div>
+            </div>
+            <div class="side-item gray">
+                <div class="side-img"></div>
+                <div class="side-text">
+                    <h3>Our guest lecture</h3>
+                    <p>Join a keynote with Oliver Sack about music in medical treatment</p>
+                    <a href="#">Read more</a>
+                </div>
+            </div>
+        </aside>
+    </section>
+
+    <section class="courses-section">
+        <h2>Start learning</h2>
+        
+        <div class="grid-container">
+            <div class="course-card">
+                <img src="pic01.jpg" alt="Software engineering">
+                <div class="card-content">
+                    <h3>Software engineering</h3>
+                    <span>COURSES</span>
+                    <p>Web Development, Mobile Development, iOT, APIs</p>
+                </div>
+            </div>
+            <div class="course-card">
+                <img src="pic01.jpg" alt="Computer art">
+                <div class="card-content">
+                    <h3>Computer art</h3>
+                    <span>COURSES</span>
+                    <p>Imaging & Design, Web Design, Motion Graphics & Visual Effects</p>
+                </div>
+            </div>
+            <div class="course-card">
+                <img src="pic01.jpg" alt="Design">
+                <div class="card-content">
+                    <h3>Design</h3>
+                    <span>COURSES</span>
+                    <p>User Experience Design, User Research, Visual Design</p>
+                </div>
+            </div>
+            <div class="course-card">
+                <img src="pic01.jpg" alt="Data">
+                <div class="card-content">
+                    <h3>Data</h3>
+                    <span>COURSES</span>
+                    <p>Data Science, Big Data, SQL, Data Visualization</p>
+                </div>
+            </div>
+            <div class="course-card">
+                <img src="pic01.jpg" alt="Business">
+                <div class="card-content">
+                    <h3>Business</h3>
+                    <span>COURSES</span>
+                    <p>Product Development, Business Development, Startup</p>
+                </div>
+            </div>
+            <div class="course-card">
+                <img src="pic01.jpg" alt="Marketing">
+                <div class="card-content">
+                    <h3>Marketing</h3>
+                    <span>COURSES</span>
+                    <p>Analytics, Content Marketing, Mobile Marketing</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+<section class="thesis-section">
+        <h2 class="thesis-title">Thesis exhibit</h2>
+        
+        <div class="thesis-container">
+            <div class="thesis-left">
+                <div class="video-box">
+                    <span>[ Video Placeholder ]</span>
+                </div>
+                <h3>Reimagine urban</h3>
+                <p>"Curabitur vitae libero in ipsum porttitor consequat. Aliquam et commodo lectus, nec consequat neque. Sed non accumsan urna. Phasellus sed consequat ex. Etiam eget magna laoreet, efficitur dolor consequat, tristique ligula."</p>
+            </div>
+
+            <div class="thesis-right">
+                <div class="thesis-item active">
+                    <div class="item-img"></div>
+                    <div class="item-text">
+                        <h4>Fisma: Design and Prototype</h4>
+                        <p>Designer showcase of new prototype product</p>
+                    </div>
+                </div>
+                <div class="thesis-item">
+                    <div class="item-img"></div>
+                    <div class="item-text">
+                        <h4>Now and then</h4>
+                        <p>Research study about New York</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-left">
+            © 2016 Colmar Academy. All rights reserved
+        </div>
+        <div class="footer-right">
+            <span>Terms</span>
+            <span>Privacy</span>
+        </div>
+    </footer>
 </body>
 </html>
