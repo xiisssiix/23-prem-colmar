@@ -1,11 +1,82 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="th">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=, initial-scale=1.0">
-    <title>Document</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Colmar Academy Header</title>
+    <style>
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        
+        header {
+            display: flex;
+            justify-content: space-between; 
+            align-items: center;            
+            height: 64px;                   
+            padding: 0 24px;                
+            background-color: #ffffff;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-weight: bold;
+            font-size: 18px;
+            text-transform: uppercase;
+        }
+
+        .logo img {
+            height: 32px;
+            margin-right: 8px;
+        }
+
+        .logo span {
+            color: #4a4a4a;
+        }
+
+        .logo b {
+            color: #000;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 16px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #4a4a4a;
+            font-size: 14px;
+        }
+
+        nav ul li a:hover {
+            color: #000;
+        }
+    </style>
 </head>
 <body>
-    <h1>23-prem-colmar</h1>
+<h1>23-prem-colmar</h1>
+    <header>
+        <div class="logo">
+            <img src="logo-icon.png" alt="Logo"> <span>COLMAR</span><b>ACADEMY</b>
+        </div>
+
+        <nav>
+            <ul>
+                <li><a href="#">On campus</a></li>
+                <li><a href="#">Online</a></li>
+                <li><a href="#">For companies</a></li>
+                <li><a href="#">Sign in</a></li>
+            </ul>
+        </nav>
+    </header>
+
 </body>
 </html>
